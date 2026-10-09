@@ -2,16 +2,16 @@ Description: Disable benches
  These require packages not in Debian.
 Author: Colin Watson <cjwatson@debian.org>
 Forwarded: not-needed
-Last-Update: 2025-10-16
+Last-Update: 2026-10-09
 ---
 This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
 Index: b/Cargo.toml
 ===================================================================
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -64,17 +64,6 @@
- path = "tests/python.rs"
- required-features = ["python"]
+@@ -71,17 +71,6 @@
+ path = "tests/serde.rs"
+ required-features = ["serde"]
  
 -[[bench]]
 -name = "main"
@@ -27,7 +27,7 @@ Index: b/Cargo.toml
  [dependencies.ahash]
  version = "0.8.0"
  
-@@ -99,9 +88,6 @@
+@@ -110,9 +99,6 @@
  [dependencies.smallvec]
  version = "1.11.0"
  

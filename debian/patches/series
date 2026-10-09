@@ -1,2 +1,2 @@
 disable-benches.patch
-newer-pyo3
+relax-pyo3.patch
