@@ -3,7 +3,7 @@ Section: rust
 Build-Depends: debhelper-compat (= 13),
  dh-sequence-cargo
 Build-Depends-Arch: cargo:native <!nocheck>,
- rustc:native (>= 1.75) <!nocheck>,
+ rustc:native (>= 1.88) <!nocheck>,
  libstd-rust-dev <!nocheck>,
  librust-ahash-0.8+default-dev <!nocheck>,
  librust-bitvec-1+default-dev (>= 1.0.1) <!nocheck>,
@@ -11,19 +11,19 @@ Build-Depends-Arch: cargo:native <!nocheck>,
  librust-lexical-parse-float-0.8+format-dev (>= 0.8.5) <!nocheck>,
  librust-num-bigint-0.4+default-dev (>= 0.4.4) <!nocheck>,
  librust-num-traits-0.2+default-dev (>= 0.2.16) <!nocheck>,
- librust-pyo3+num-bigint-dev (<< 0.29) <!nocheck>,
- librust-pyo3+num-bigint-dev (>= 0.27) <!nocheck>,
+ librust-pyo3+num-bigint-dev (<< 0.30) <!nocheck>,
+ librust-pyo3+num-bigint-dev (>= 0.28) <!nocheck>,
  librust-smallvec-1+default-dev (>= 1.11.0) <!nocheck>
 Maintainer: Pexip AS <packaging@pexip.com>
 XSBC-Pexip-Original-Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
 XSBC-Pexip-Original-Uploaders:
  Colin Watson <cjwatson@debian.org>
-Standards-Version: 4.7.3
+Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/rust-team/debcargo-conf.git [src/jiter]
 Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/jiter
 Homepage: https://github.com/pydantic/jiter/
 X-Cargo-Crate: jiter
-X-Cargo-Crate-Version: 0.12.0
+X-Cargo-Crate-Version: 0.16.0
 XS-Pexip-Upstream: http://deb.debian.org/debian/ forky
 
 Package: librust-jiter-dev
@@ -37,28 +37,35 @@ Depends:
  librust-lexical-parse-float-0.8+format-dev (>= 0.8.5),
  librust-num-bigint-0.4+default-dev (>= 0.4.4),
  librust-num-traits-0.2+default-dev (>= 0.2.16),
- librust-pyo3+default-dev (<< 0.29),
- librust-pyo3+default-dev (>= 0.27),
- librust-pyo3+num-bigint-dev (<< 0.29),
- librust-pyo3+num-bigint-dev (>= 0.27),
- librust-pyo3-build-config+default-dev (<< 0.29),
- librust-pyo3-build-config+default-dev (>= 0.27),
+ librust-pyo3+default-dev (<< 0.30),
+ librust-pyo3+default-dev (>= 0.28),
+ librust-pyo3+num-bigint-dev (<< 0.30),
+ librust-pyo3+num-bigint-dev (>= 0.28),
+ librust-pyo3-build-config+default-dev (<< 0.30),
+ librust-pyo3-build-config+default-dev (>= 0.28),
+ librust-serde-1+default-dev (>= 1.0.147),
  librust-smallvec-1+default-dev (>= 1.11.0)
 Provides:
  librust-jiter+default-dev (= ${binary:Version}),
  librust-jiter+num-bigint-dev (= ${binary:Version}),
  librust-jiter+python-dev (= ${binary:Version}),
+ librust-jiter+serde-dev (= ${binary:Version}),
  librust-jiter-0-dev (= ${binary:Version}),
  librust-jiter-0+default-dev (= ${binary:Version}),
  librust-jiter-0+num-bigint-dev (= ${binary:Version}),
  librust-jiter-0+python-dev (= ${binary:Version}),
- librust-jiter-0.12-dev (= ${binary:Version}),
- librust-jiter-0.12+default-dev (= ${binary:Version}),
- librust-jiter-0.12+num-bigint-dev (= ${binary:Version}),
- librust-jiter-0.12+python-dev (= ${binary:Version}),
- librust-jiter-0.12.0-dev (= ${binary:Version}),
- librust-jiter-0.12.0+default-dev (= ${binary:Version}),
- librust-jiter-0.12.0+num-bigint-dev (= ${binary:Version}),
- librust-jiter-0.12.0+python-dev (= ${binary:Version})
+ librust-jiter-0+serde-dev (= ${binary:Version}),
+ librust-jiter-0.16-dev (= ${binary:Version}),
+ librust-jiter-0.16+default-dev (= ${binary:Version}),
+ librust-jiter-0.16+num-bigint-dev (= ${binary:Version}),
+ librust-jiter-0.16+python-dev (= ${binary:Version}),
+ librust-jiter-0.16+serde-dev (= ${binary:Version}),
+ librust-jiter-0.16.0-dev (= ${binary:Version}),
+ librust-jiter-0.16.0+default-dev (= ${binary:Version}),
+ librust-jiter-0.16.0+num-bigint-dev (= ${binary:Version}),
+ librust-jiter-0.16.0+python-dev (= ${binary:Version}),
+ librust-jiter-0.16.0+serde-dev (= ${binary:Version})
+Breaks:
+ rustc (<< 1.88~)
 Description: Fast Iterable JSON parser - Rust source code
  Source code for Debianized Rust crate "jiter"
